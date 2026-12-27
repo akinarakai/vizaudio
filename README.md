@@ -23,7 +23,6 @@ Captures system audio in real time and renders smooth visualizations on top of a
 git clone https://github.com/akinarakai/vizaudio
 cd vizaudio
 dotnet build -c Release
-dotnet run --project src/vizaudio
 ```
 
 ## What vizaudio is for
