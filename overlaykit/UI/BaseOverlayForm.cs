@@ -370,7 +370,7 @@ namespace overlaykit.UI
             if (IsHandleCreated)
             {
                 WindowsHelper.SetClickThrough(Handle, _clickThrough || hidden);
-                // WindowsHelper.HideFromCapture(Handle);
+                WindowsHelper.HideFromCapture(Handle);
             }
         }
 
