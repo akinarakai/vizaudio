@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using overlaykit.Helpers;
@@ -33,19 +34,19 @@ namespace vizaudio.UI
             _settings = settings;
             _config = config;
 
+            _startDate = DateTime.UtcNow;
+
             Text = "vizaudio";
             Bounds = _settings.Rect;
             IsOverlayVisible = _settings.Visible;
 
-            _debugForm = new DebugForm(_settings, _config);
+            _debugForm = new DebugForm(_settings, _config, _startDate);
 
             RenderFrame += OnRender;
             FrameStats += stats =>
             {
                 _debugForm.RecordFrame(stats);
             };
-
-            _startDate = DateTime.UtcNow;
 
             _visualizer = VizualizerFactory.Create(_settings.VisualizerType, _config);
             SetBackground(BackgroundRendererFactory.Create(_settings.BackgroundType, _config));
@@ -201,17 +202,7 @@ namespace vizaudio.UI
                 }),
                 TrayHelper.CreateAction("About", () =>
                 {
-                    var version = Application.ProductVersion;
-                    var totalHours = _settings.TotalHours + (DateTime.UtcNow - _startDate).TotalHours;
-
-                    var text = $"""
-                        vizaudio
-                        Version: {version}
-                        Created by: https://github.com/akinarakai
-                        Time spent: {totalHours:F1} hours
-                        """;
-
-                    MessageBox.Show(text, "About", MessageBoxButtons.OK, MessageBoxIcon.None);
+                    Process.Start(new ProcessStartInfo("https://github.com/akinarakai/vizaudio") { UseShellExecute = true });
                 }),
                 new ToolStripSeparator(),
                 TrayHelper.CreateToggle("Startup", StartupHelper.IsStartupEnabled(Text), enabled =>

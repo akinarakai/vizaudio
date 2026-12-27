@@ -365,12 +365,12 @@ namespace overlaykit.UI
         private void ApplyVisibilityAndInputState()
         {
             bool hidden = !_isOverlayVisible || _isHoveredHidden;
-            Opacity = hidden ? 0.0 : 1.0;
+            Opacity = hidden ? 0.5 : 1.0;
 
             if (IsHandleCreated)
             {
                 WindowsHelper.SetClickThrough(Handle, _clickThrough || hidden);
-                WindowsHelper.HideFromCapture(Handle);
+                // WindowsHelper.HideFromCapture(Handle);
             }
         }
 

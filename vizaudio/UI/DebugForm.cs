@@ -13,6 +13,9 @@ namespace vizaudio.UI
         private readonly Font _font = new("Segoe UI Semibold", 12.5f, FontStyle.Bold);
         private readonly SolidBrush _textBrush = new(Color.Gainsboro);
 
+        private readonly AppSettings _settings;
+        private readonly DateTime _startDate;
+
         private float _fps;
         private double _bgMs;
         private double _vizMs;
@@ -20,11 +23,14 @@ namespace vizaudio.UI
         private double _totalMs;
         private double _maxFrameMs;
 
-        public DebugForm(AppSettings settings, AppConfig config) : base(targetFps: 15)
+        public DebugForm(AppSettings settings, AppConfig config, DateTime startDate) : base(targetFps: 15)
         {
+            _settings = settings;
+            _startDate = startDate;
+
             Text = "vizaudio — Debug";
             Location = new Point(20, 20);
-            Size = new Size(250, 155);
+            Size = new Size(250, 180);
             Visible = false;
             CanResize = false;
 
@@ -61,14 +67,16 @@ namespace vizaudio.UI
         private void OnRender(RenderContext ctx)
         {
             double ramMb = Environment.WorkingSet / (1024.0 * 1024.0);
+            double totalHours = _settings.TotalHours + (DateTime.UtcNow - _startDate).TotalHours;
 
             string text =
-                $"FPS:     {_fps:F1}\n" +
-                $"BG:      {_bgMs:F2} ms\n" +
-                $"VIZ:     {_vizMs:F2} ms\n" +
-                $"FX:      {_fxMs:F2} ms\n" +
-                $"Frame:   {_totalMs:F2} ms (max {_maxFrameMs:F1})\n" +
-                $"RAM:     {ramMb:F1} MB";
+                 $"FPS:     {_fps:F1}\n" +
+                 $"BG:      {_bgMs:F2} ms\n" +
+                 $"VIZ:     {_vizMs:F2} ms\n" +
+                 $"FX:      {_fxMs:F2} ms\n" +
+                 $"Frame:   {_totalMs:F2} ms (max {_maxFrameMs:F1})\n" +
+                 $"RAM:     {ramMb:F1} MB\n" +
+                 $"Time:    {totalHours:F1} h";
 
             _textBrush.Color = ctx.BackgroundColor.Invert();
 
